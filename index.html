@@ -297,11 +297,45 @@
                         </button>
                     </div>
                 </div>
-                <button id="btn-logout" type="button" title="تسجيل الخروج"
-                    class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 border border-slate-700/60 text-slate-400 flex items-center justify-center transition">
-                    <i class="fa-solid fa-right-from-bracket text-sm"></i>
-                </button>
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-open-db-settings" type="button" title="إعدادات قاعدة البيانات"
+                        class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-blue-500/20 hover:text-blue-400 border border-slate-700/60 text-slate-300 flex items-center justify-center transition">
+                        <i class="fa-solid fa-database text-sm"></i>
+                    </button>
+                    <button id="btn-logout" type="button" title="تسجيل الخروج"
+                        class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 border border-slate-700/60 text-slate-400 flex items-center justify-center transition">
+                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                    </button>
+                </div>
             </header>
+
+            <!-- شريط حالة الاتصال بقاعدة البيانات -->
+            <div id="db-status-bar" class="px-4 py-1.5 bg-[#0b1120]/80 border-b border-slate-800/70 flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1.5 text-slate-400">
+                    <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="db-status-text">الوضع التجريبي المحلي</span>
+                </span>
+                <button id="btn-quick-db-config" type="button" class="text-blue-400 hover:text-blue-300 font-semibold">
+                    ربط Firebase
+                </button>
+            </div>
+
+            <!-- قسم بارز: ابدأ محادثة برقم صديقك مباشرة -->
+            <div class="p-3 bg-blue-500/5 border-b border-blue-500/20">
+                <label for="input-direct-id" class="block text-[11px] font-bold text-blue-400 mb-1.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bolt text-[10px]"></i>
+                    <span>ابدأ محادثة برقم صديقك</span>
+                </label>
+                <form id="form-direct-chat" class="flex items-center gap-2">
+                    <input id="input-direct-id" type="text" dir="ltr" placeholder="#849-203-11 أو 84920311"
+                        class="flex-1 min-w-0 bg-[#0b1120] border border-blue-500/30 focus:border-blue-500 rounded-xl py-2 px-3 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition font-mono">
+                    <button id="btn-open-direct" type="submit"
+                        class="btn-primary-glow px-3.5 py-2 rounded-xl text-white text-xs font-bold shrink-0 flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-comments text-[11px]"></i>
+                        <span>فتح الشات</span>
+                    </button>
+                </form>
+            </div>
 
             <!-- شريط البحث -->
             <div class="p-3 border-b border-slate-800/70">
@@ -339,16 +373,29 @@
                         <p id="active-id" class="text-[11px] text-slate-400 font-mono truncate" dir="ltr">ابدأ بالتواصل مع أصدقائك</p>
                     </div>
                 </div>
+                <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 bg-slate-800/70 border border-slate-700/60 px-3 py-1.5 rounded-full">
+                    <span id="header-db-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="header-db-label">تجريبي</span>
+                </div>
             </header>
 
             <!-- حاوية الرسائل -->
             <div id="messages-container" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-2.5">
-                <div class="m-auto text-center max-w-xs p-6 rounded-2xl bg-[#111827]/70 border border-slate-800/80">
+                <div class="m-auto text-center max-w-sm w-full p-6 sm:p-7 rounded-2xl bg-[#111827]/85 border border-blue-500/20 shadow-2xl">
                     <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-paper-plane"></i>
                     </div>
-                    <h4 class="font-bold text-white mb-1">مرحباً بك في نبض شات</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">اختر صديقاً من القائمة الجانبية أو ابحث عن رقمه العشوائي لبدء محادثة فورية.</p>
+                    <h4 class="font-bold text-white text-base mb-1">مرحباً بك في نبض شات</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">اكتب رقم صديقك العشوائي بالأسفل لفتح الشات الفوري مباشرة</p>
+                    <form id="form-empty-direct-chat" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input id="input-empty-direct-id" type="text" dir="ltr" placeholder="اكتب رقم صديقك..."
+                            class="flex-1 min-w-0 bg-[#0b1120] border border-blue-500/30 focus:border-blue-500 rounded-xl py-2.5 px-3 text-sm text-white text-center placeholder-slate-500 outline-none transition font-mono">
+                        <button type="submit"
+                            class="btn-primary-glow px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shrink-0 flex items-center justify-center gap-1.5 whitespace-nowrap">
+                            <i class="fa-solid fa-bolt text-[11px]"></i>
+                            <span>فتح الشات فوراً</span>
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -365,18 +412,93 @@
     </div>
 
     <!-- ============================================================
+         نافذة إعدادات قاعدة البيانات (Firebase Firestore Config)
+         ============================================================ -->
+    <div id="modal-db-settings" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg rounded-2xl bg-[#111827] border border-blue-500/30 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-slate-800/70 border-b border-slate-700/70 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-database text-blue-400"></i>
+                    <h3 class="font-bold text-white text-sm sm:text-base">ربط قاعدة بيانات Firebase Firestore</h3>
+                </div>
+                <button id="btn-close-db-modal" type="button" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3 text-right">
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    أدخل بيانات مشروعك من Firebase Console (أو الصق كائن JSON) لحفظ الحسابات والرسائل لحظياً عبر الإنترنت. يُحفظ الإعداد محلياً في <code class="text-blue-400">localStorage</code>.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" dir="ltr">
+                    <input id="db-api-key" type="text" placeholder="apiKey" class="bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl py-2 px-3 text-xs text-white font-mono outline-none">
+                    <input id="db-auth-domain" type="text" placeholder="authDomain" class="bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl py-2 px-3 text-xs text-white font-mono outline-none">
+                    <input id="db-project-id" type="text" placeholder="projectId" class="bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl py-2 px-3 text-xs text-white font-mono outline-none">
+                    <input id="db-storage-bucket" type="text" placeholder="storageBucket" class="bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl py-2 px-3 text-xs text-white font-mono outline-none">
+                    <input id="db-messaging-sender-id" type="text" placeholder="messagingSenderId" class="bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl py-2 px-3 text-xs text-white font-mono outline-none">
+                    <input id="db-app-id" type="text" placeholder="appId" class="bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl py-2 px-3 text-xs text-white font-mono outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-slate-400 mb-1">أو الصق JSON مباشرة:</label>
+                    <textarea id="db-json-paste" rows="3" dir="ltr" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+                        class="w-full bg-[#0b1120] border border-slate-700 focus:border-blue-500 rounded-xl p-2.5 text-xs text-white font-mono outline-none"></textarea>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-900/80 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button id="btn-clear-db-config" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 border border-rose-500/30 transition">
+                        الوضع التجريبي (حذف الربط)
+                    </button>
+                    <button id="btn-test-db-config" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-sky-300 hover:bg-sky-500/15 border border-sky-500/30 transition">
+                        اختبار الاتصال
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-cancel-db-config" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200">
+                        إلغاء
+                    </button>
+                    <button id="btn-save-db-config" type="button" class="btn-primary-glow px-4 py-2 rounded-xl text-xs font-bold text-white">
+                        حفظ وربط الآن
+                    </button>
+                </div>
+            </div>
+            <div id="db-test-result" class="hidden px-5 py-2.5 text-xs border-t border-slate-800 bg-[#0b1120] text-slate-300"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
          المنطق البرمجي + الربط السحابي (Firebase Firestore)
          ============================================================ -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
             getFirestore, collection, doc, setDoc, addDoc, onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // 1. تهيئة المتغيرات البيئية والاتصال بـ Firebase
+        // 1. تهيئة المتغيرات البيئية وإعدادات Firebase المحفوظة
+        const STORAGE_DB_KEY = 'nabd_firebase_config';
+        const STORAGE_USER_KEY = 'nabd_chat_user';
+        const STORAGE_DEMO_USERS_KEY = 'nabd_demo_users';
+        const STORAGE_DEMO_MSGS_KEY = 'nabd_demo_msgs';
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'nabd-chat-default';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        function loadSavedFirebaseConfig() {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    return JSON.parse(__firebase_config);
+                } catch (e) {}
+            }
+            try {
+                const saved = localStorage.getItem(STORAGE_DB_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        let firebaseConfig = loadSavedFirebaseConfig();
 
         let db = null;
         let auth = null;
@@ -389,9 +511,78 @@
         let activeFriend = null;
         let unsubUsers = null;
         let unsubMessages = null;
+        let localMessages = {};
+
+        function loadLocalMessages() {
+            try {
+                const raw = localStorage.getItem(STORAGE_DEMO_MSGS_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveLocalMessages() {
+            try {
+                localStorage.setItem(STORAGE_DEMO_MSGS_KEY, JSON.stringify(localMessages));
+            } catch (e) {}
+        }
+
+        function loadLocalDemoUsers() {
+            try {
+                const raw = localStorage.getItem(STORAGE_DEMO_USERS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return [
+                { name: 'سارة', displayId: '#412-908-55', normalizedId: '41290855' },
+                { name: 'أحمد', displayId: '#773-214-09', normalizedId: '77321409' }
+            ];
+        }
+
+        function saveLocalDemoUsers(users) {
+            try {
+                localStorage.setItem(STORAGE_DEMO_USERS_KEY, JSON.stringify(users));
+            } catch (e) {}
+        }
+
+        localMessages = loadLocalMessages();
 
         // دوال مساعدة
         const normalizeId = (id) => (id || '').replace(/[^0-9]/g, '');
+
+        function updateConnectionUI(state, label) {
+            const dotClasses = {
+                connected: 'w-2 h-2 rounded-full bg-emerald-400',
+                connecting: 'w-2 h-2 rounded-full bg-sky-400 animate-pulse',
+                demo: 'w-2 h-2 rounded-full bg-amber-400',
+                error: 'w-2 h-2 rounded-full bg-rose-400'
+            };
+            const cls = dotClasses[state] || dotClasses.demo;
+            const statusDot = document.getElementById('db-status-dot');
+            const statusText = document.getElementById('db-status-text');
+            const headerDot = document.getElementById('header-db-dot');
+            const headerLabel = document.getElementById('header-db-label');
+            const authStatus = document.getElementById('auth-status');
+
+            if (statusDot) statusDot.className = cls;
+            if (statusText) statusText.textContent = label;
+            if (headerDot) headerDot.className = cls;
+            if (headerLabel) headerLabel.textContent = state === 'connected' ? 'Firestore متصل' : 'تجريبي';
+            if (authStatus) {
+                authStatus.innerHTML = `<span class="${cls}"></span><span>${label}</span>`;
+            }
+        }
+
+        function formatDisplayId(raw) {
+            const norm = normalizeId(raw);
+            if (norm.length === 8) {
+                return `#${norm.slice(0, 3)}-${norm.slice(3, 6)}-${norm.slice(6, 8)}`;
+            }
+            return raw.startsWith('#') ? raw : `#${norm}`;
+        }
 
         function showToast(text, isError = false) {
             const toast = document.getElementById('toast');
@@ -432,12 +623,23 @@
 
         // 2. تسجيل الدخول السحابي أولاً (Auth Before Queries)
         async function initFirebase() {
-            const statusEl = document.getElementById('auth-status');
-            if (!firebaseConfig) {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>وضع المعاينة المحلية جاهز</span>`;
+            if (unsubUsers) { unsubUsers(); unsubUsers = null; }
+            if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+            useCloud = false;
+            authUser = null;
+            db = null;
+            auth = null;
+
+            if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId) {
+                updateConnectionUI('demo', 'الوضع التجريبي المحلي (اضغط ربط Firebase)');
                 return;
             }
+
+            updateConnectionUI('connecting', 'جاري الاتصال بـ Firebase Firestore...');
             try {
+                for (const existing of getApps()) {
+                    await deleteApp(existing);
+                }
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
@@ -450,12 +652,136 @@
                     authUser = cred.user;
                 }
                 useCloud = true;
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متصل بالسحابة وجاهز للدردشة</span>`;
+                updateConnectionUI('connected', `متصل بـ Firestore (${firebaseConfig.projectId})`);
+
+                if (currentUser) {
+                    const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'nabd_users', currentUser.normalizedId);
+                    await setDoc(userRef, currentUser, { merge: true });
+                    subscribeToUsers();
+                    if (activeFriend) subscribeToMessages(activeFriend);
+                }
             } catch (err) {
                 console.error('Firebase init error:', err);
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>تعذر الاتصال بالسحابة</span>`;
+                useCloud = false;
+                updateConnectionUI('error', 'فشل الاتصال بـ Firebase — تم التحويل للتجريبي');
+                showToast('تحقق من بيانات Firebase أو قواعد Firestore', true);
             }
         }
+
+        // إدارة نافذة إعدادات قاعدة البيانات
+        const dbModal = document.getElementById('modal-db-settings');
+        function openDbModal() {
+            const cfg = firebaseConfig || {};
+            document.getElementById('db-api-key').value = cfg.apiKey || '';
+            document.getElementById('db-auth-domain').value = cfg.authDomain || '';
+            document.getElementById('db-project-id').value = cfg.projectId || '';
+            document.getElementById('db-storage-bucket').value = cfg.storageBucket || '';
+            document.getElementById('db-messaging-sender-id').value = cfg.messagingSenderId || '';
+            document.getElementById('db-app-id').value = cfg.appId || '';
+            document.getElementById('db-json-paste').value = '';
+            dbModal.classList.remove('hidden');
+        }
+        function closeDbModal() {
+            dbModal.classList.add('hidden');
+        }
+
+        document.getElementById('btn-open-db-settings').addEventListener('click', openDbModal);
+        document.getElementById('btn-quick-db-config').addEventListener('click', openDbModal);
+        document.getElementById('btn-close-db-modal').addEventListener('click', closeDbModal);
+        document.getElementById('btn-cancel-db-config').addEventListener('click', closeDbModal);
+
+        function readConfigFromModal() {
+            const pasted = document.getElementById('db-json-paste').value.trim();
+            if (pasted) {
+                const normalizedJson = pasted.replace(/(\w+)\s*:/g, '"$1":').replace(/'/g, '"');
+                return JSON.parse(normalizedJson);
+            }
+            return {
+                apiKey: document.getElementById('db-api-key').value.trim(),
+                authDomain: document.getElementById('db-auth-domain').value.trim(),
+                projectId: document.getElementById('db-project-id').value.trim(),
+                storageBucket: document.getElementById('db-storage-bucket').value.trim(),
+                messagingSenderId: document.getElementById('db-messaging-sender-id').value.trim(),
+                appId: document.getElementById('db-app-id').value.trim()
+            };
+        }
+
+        function setDbTestResult(message, isOk) {
+            const el = document.getElementById('db-test-result');
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.className = `px-5 py-2.5 text-xs border-t border-slate-800 ${isOk ? 'bg-emerald-950/60 text-emerald-300' : 'bg-rose-950/60 text-rose-300'}`;
+            el.textContent = message;
+        }
+
+        document.getElementById('btn-test-db-config').addEventListener('click', async () => {
+            let candidate;
+            try {
+                candidate = readConfigFromModal();
+            } catch (e) {
+                setDbTestResult('فشل قراءة JSON: تأكد من صحة الصيغة.', false);
+                return;
+            }
+            if (!candidate.apiKey || !candidate.projectId) {
+                setDbTestResult('بيانات ناقصة: يجب إدخال apiKey و projectId على الأقل.', false);
+                return;
+            }
+            setDbTestResult('جاري اختبار الاتصال بـ Firebase Firestore...', true);
+            let testApp = null;
+            try {
+                testApp = initializeApp(candidate, 'nabd-test-' + Date.now());
+                const testAuth = getAuth(testApp);
+                const testDb = getFirestore(testApp);
+                await signInAnonymously(testAuth);
+                const pingRef = doc(testDb, 'artifacts', appId, 'public', 'data', 'nabd_ping', 'status');
+                await setDoc(pingRef, { ok: true, checkedAt: Date.now() }, { merge: true });
+                setDbTestResult(`نجح الاتصال بـ Firestore للمشروع (${candidate.projectId}) وتمت القراءة/الكتابة.`, true);
+            } catch (err) {
+                const msg = (err && err.message) ? err.message : 'خطأ غير معروف';
+                setDbTestResult(`فشل الاختبار: فعّل Anonymous Auth و Firestore Rules في المشروع. (${msg})`, false);
+            } finally {
+                if (testApp) {
+                    try { await deleteApp(testApp); } catch (e) {}
+                }
+            }
+        });
+
+        document.getElementById('btn-clear-db-config').addEventListener('click', async () => {
+            try { localStorage.removeItem(STORAGE_DB_KEY); } catch (e) {}
+            firebaseConfig = null;
+            const testResult = document.getElementById('db-test-result');
+            if (testResult) testResult.classList.add('hidden');
+            closeDbModal();
+            await initFirebase();
+            if (currentUser) {
+                allUsers = loadLocalDemoUsers().filter(u => u.normalizedId !== currentUser.normalizedId);
+                renderUsers();
+            }
+            showToast('تم التبديل إلى الوضع التجريبي المحلي');
+        });
+
+        document.getElementById('btn-save-db-config').addEventListener('click', async () => {
+            let nextConfig = null;
+            try {
+                nextConfig = readConfigFromModal();
+            } catch (e) {
+                showToast('صيغة JSON غير صحيحة', true);
+                return;
+            }
+
+            if (!nextConfig.apiKey || !nextConfig.projectId) {
+                showToast('أدخل على الأقل apiKey و projectId', true);
+                return;
+            }
+
+            firebaseConfig = nextConfig;
+            try { localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(nextConfig)); } catch (e) {}
+            const testResult = document.getElementById('db-test-result');
+            if (testResult) testResult.classList.add('hidden');
+            closeDbModal();
+            await initFirebase();
+            if (useCloud) showToast('تم ربط Firebase Firestore بنجاح!');
+        });
 
         // 3. ربط أحداث شاشة التسجيل
         document.getElementById('btn-regen-id').addEventListener('click', generateRandomId);
@@ -482,25 +808,48 @@
                 createdAt: Date.now()
             };
 
+            try {
+                localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(currentUser));
+            } catch (e) {}
+
             if (useCloud && authUser) {
                 try {
                     const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'nabd_users', currentUser.normalizedId);
-                    await setDoc(userRef, currentUser);
+                    await setDoc(userRef, currentUser, { merge: true });
                 } catch (err) {
                     console.error('Error saving user:', err);
-                    showToast('حدث خطأ أثناء حفظ الحساب', true);
+                    showToast('حدث خطأ أثناء حفظ الحساب في Firestore', true);
                     return;
                 }
             } else {
-                // بيانات تجريبية في حال عدم توفر السحابة
-                allUsers = [
-                    { name: 'سارة', displayId: '#412-908-55', normalizedId: '41290855' },
-                    { name: 'أحمد', displayId: '#773-214-09', normalizedId: '77321409' }
-                ];
+                const existingDemo = loadLocalDemoUsers();
+                if (!existingDemo.some(u => u.normalizedId === currentUser.normalizedId)) {
+                    existingDemo.push({
+                        name: currentUser.name,
+                        displayId: currentUser.displayId,
+                        normalizedId: currentUser.normalizedId
+                    });
+                    saveLocalDemoUsers(existingDemo);
+                }
+                allUsers = existingDemo.filter(u => u.normalizedId !== currentUser.normalizedId);
             }
 
             openAppScreen();
         });
+
+        function subscribeToUsers() {
+            if (!useCloud || !authUser || !currentUser) return;
+            if (unsubUsers) unsubUsers();
+            const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'nabd_users');
+            unsubUsers = onSnapshot(usersCol, (snap) => {
+                allUsers = snap.docs
+                    .map(d => d.data())
+                    .filter(u => u.normalizedId !== currentUser.normalizedId);
+                renderUsers();
+            }, (err) => {
+                console.error('Users listener error:', err);
+            });
+        }
 
         // 4. فتح واجهة التطبيق والاستماع الفوري للمستخدمين
         function openAppScreen() {
@@ -512,16 +861,7 @@
             document.getElementById('app-container').classList.remove('hidden');
 
             if (useCloud && authUser) {
-                if (unsubUsers) unsubUsers();
-                const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'nabd_users');
-                unsubUsers = onSnapshot(usersCol, (snap) => {
-                    allUsers = snap.docs
-                        .map(d => d.data())
-                        .filter(u => u.normalizedId !== currentUser.normalizedId);
-                    renderUsers();
-                }, (err) => {
-                    console.error('Users listener error:', err);
-                });
+                subscribeToUsers();
             } else {
                 renderUsers();
             }
@@ -574,7 +914,81 @@
 
         document.getElementById('input-search').addEventListener('input', renderUsers);
 
+        // فتح محادثة مباشرة عبر إدخال رقم الصديق بأي صيغة
+        function handleDirectChatSubmit(e, inputId) {
+            e.preventDefault();
+            const input = document.getElementById(inputId);
+            const rawVal = input.value.trim();
+            const normId = normalizeId(rawVal);
+
+            if (!normId) {
+                showToast('من فضلك أدخل رقم صديقك العشوائي بشكل صحيح', true);
+                return;
+            }
+            if (currentUser && normId === currentUser.normalizedId) {
+                showToast('لا يمكنك مراسلة نفسك!', true);
+                return;
+            }
+
+            // البحث عن الصديق في القائمة المحمّلة من Firebase
+            let friend = allUsers.find(u => u.normalizedId === normId);
+            if (!friend) {
+                // إذا لم يُعثر عليه بعد، أنشئ/افتح الغرفة مباشرة بالمعرّف الموحّد
+                const displayId = formatDisplayId(rawVal);
+                friend = {
+                    name: `مستخدم ${displayId}`,
+                    displayId,
+                    normalizedId: normId
+                };
+                allUsers.unshift(friend);
+                if (!useCloud) {
+                    const demoUsers = loadLocalDemoUsers();
+                    if (!demoUsers.some(u => u.normalizedId === normId)) {
+                        demoUsers.push(friend);
+                        saveLocalDemoUsers(demoUsers);
+                    }
+                }
+                showToast('تم فتح المحادثة مباشرة — يمكنك الإرسال الآن!');
+            } else {
+                showToast(`تم فتح المحادثة مع ${friend.name}`);
+            }
+
+            input.value = '';
+            openChat(friend);
+        }
+
+        document.getElementById('form-direct-chat').addEventListener('submit', (e) => handleDirectChatSubmit(e, 'input-direct-id'));
+        const emptyDirectForm = document.getElementById('form-empty-direct-chat');
+        if (emptyDirectForm) {
+            emptyDirectForm.addEventListener('submit', (e) => handleDirectChatSubmit(e, 'input-empty-direct-id'));
+        }
+
         // 6. فتح محادثة والاستماع للرسائل لحظياً
+        function subscribeToMessages(friend) {
+            const container = document.getElementById('messages-container');
+            if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+            const chatId = getChatId(currentUser.normalizedId, friend.normalizedId);
+
+            if (useCloud && authUser) {
+                const msgsCol = collection(db, 'artifacts', appId, 'public', 'data', `nabd_msgs_${chatId}`);
+                unsubMessages = onSnapshot(msgsCol, (snap) => {
+                    const msgs = snap.docs
+                        .map(d => d.data())
+                        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    renderMessages(msgs);
+                }, (err) => {
+                    console.error('Messages listener error:', err);
+                });
+            } else {
+                const msgs = localMessages[chatId] || [];
+                if (msgs.length > 0) {
+                    renderMessages(msgs);
+                } else {
+                    container.innerHTML = `<div class="m-auto text-slate-500 text-xs">ابدأ المحادثة مع ${friend.name} الآن 👋</div>`;
+                }
+            }
+        }
+
         function openChat(friend) {
             activeFriend = friend;
             document.getElementById('active-name').textContent = friend.name;
@@ -585,25 +999,7 @@
             document.getElementById('app-container').classList.add('chat-open');
 
             renderUsers();
-
-            const container = document.getElementById('messages-container');
-            if (unsubMessages) unsubMessages();
-
-            if (useCloud && authUser) {
-                const chatId = getChatId(currentUser.normalizedId, friend.normalizedId);
-                const msgsCol = collection(db, 'artifacts', appId, 'public', 'data', `nabd_msgs_${chatId}`);
-
-                unsubMessages = onSnapshot(msgsCol, (snap) => {
-                    const msgs = snap.docs
-                        .map(d => d.data())
-                        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-                    renderMessages(msgs);
-                }, (err) => {
-                    console.error('Messages listener error:', err);
-                });
-            } else {
-                container.innerHTML = `<div class="m-auto text-slate-500 text-xs">ابدأ المحادثة مع ${friend.name} الآن 👋</div>`;
-            }
+            subscribeToMessages(friend);
         }
 
         function renderMessages(msgs) {
@@ -659,15 +1055,14 @@
                     await addDoc(msgsCol, msgData);
                 } catch (err) {
                     console.error('Send error:', err);
-                    showToast('تعذر إرسال الرسالة', true);
+                    showToast('تعذر إرسال الرسالة إلى Firestore', true);
                 }
             } else {
-                const container = document.getElementById('messages-container');
-                const div = document.createElement('div');
-                div.className = 'msg-bubble msg-sent';
-                div.innerHTML = `<div>${escapeHtml(text)}</div><div class="msg-meta"><span>${time}</span><i class="fa-solid fa-check text-[10px]"></i></div>`;
-                container.appendChild(div);
-                container.scrollTop = container.scrollHeight;
+                const chatId = getChatId(currentUser.normalizedId, activeFriend.normalizedId);
+                localMessages[chatId] = localMessages[chatId] || [];
+                localMessages[chatId].push(msgData);
+                saveLocalMessages();
+                renderMessages(localMessages[chatId]);
             }
         });
 
@@ -679,6 +1074,9 @@
         document.getElementById('btn-logout').addEventListener('click', () => {
             if (unsubUsers) unsubUsers();
             if (unsubMessages) unsubMessages();
+            try {
+                localStorage.removeItem(STORAGE_USER_KEY);
+            } catch (e) {}
             currentUser = null;
             activeFriend = null;
             document.getElementById('app-container').classList.add('hidden');
@@ -687,9 +1085,20 @@
             generateRandomId();
         });
 
-        // بدء التشغيل
-        generateRandomId();
-        initFirebase();
+        // بدء التشغيل والدخول التلقائي إن وُجد حساب محفوظ
+        (async () => {
+            generateRandomId();
+            try {
+                const saved = localStorage.getItem(STORAGE_USER_KEY);
+                if (saved) {
+                    currentUser = JSON.parse(saved);
+                }
+            } catch (e) {}
+            await initFirebase();
+            if (currentUser && currentUser.normalizedId) {
+                openAppScreen();
+            }
+        })();
     </script>
 </body>
 </html>
